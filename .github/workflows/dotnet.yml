@@ -1,0 +1,36 @@
+name: .NET CI
+
+on:
+  push:
+    branches: [ master, main ]
+  pull_request:
+    branches: [ master, main ]
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Restore
+        run: dotnet restore
+      - name: Build
+        run: dotnet build --configuration Release --no-restore
+      - name: Test
+        run: dotnet test --configuration Release --no-build --verbosity normal
+      - name: Set up Docker
+        uses: docker/setup-buildx-action@v3
+      - name: Compose up
+        run: |
+          docker compose -f docker-compose.e2e.yml up -d --build
+          chmod +x scripts/e2e.sh
+      - name: E2E check
+        run: |
+          sudo apt-get update && sudo apt-get install -y jq netcat-openbsd curl
+          bash scripts/e2e.sh
+      - name: Compose down
+        if: always()
+        run: docker compose -f docker-compose.e2e.yml down -v

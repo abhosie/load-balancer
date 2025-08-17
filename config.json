@@ -1,0 +1,14 @@
+{
+  "ListenAddress": "127.0.0.1",
+  "ListenPort": 8080,
+  "Backends": [
+    "127.0.0.1:9001",
+    "127.0.0.1:9002"
+  ],
+  "HealthCheckSeconds": 2,
+  "AdminEnabled": true,
+  "AdminListenAddress": "127.0.0.1",
+  "AdminPort": 8081,
+  "AdminApiKey": "secret",
+  "AdminBasePath": "/admin"
+}

@@ -1,0 +1,69 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# IDEs and editors
+.vs/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+*.iml
+
+# VS Code (optional to include workspace settings)
+.vscode/
+
+# Build output
+[Bb]in/
+[Oo]bj/
+artifacts/
+
+# Test results and coverage
+TestResults/
+TestResult*/
+*.trx
+*.coverage
+*.coveragexml
+coverage*/
+CoverageReport*/
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+.nuget/packages/
+project.lock.json
+project.assets.json
+.dotnet-tools/
+
+# Logs
+*.log
+logs/
+Log/
+
+# ReSharper/Rider
+_ReSharper.Caches/
+_ReSharper.*/
+*.ReSharper
+
+# Publish profiles
+*.pubxml
+*.pubxml.user
+PublishProfiles/
+
+# Docker overrides and env files
+docker-compose.override.yml
+.env
+.env.*
+
+# Temp files
+*.tmp
+*.temp
+tmp/
+temp/
+
+# Editor swap files
+*.swp
+*.swo

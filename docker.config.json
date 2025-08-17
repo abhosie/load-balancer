@@ -1,0 +1,14 @@
+{
+  "ListenAddress": "0.0.0.0",
+  "ListenPort": 8080,
+  "Backends": [
+    "host.docker.internal:9001",
+    "host.docker.internal:9002"
+  ],
+  "HealthCheckSeconds": 2,
+  "AdminEnabled": true,
+  "AdminListenAddress": "0.0.0.0",
+  "AdminPort": 8081,
+  "AdminApiKey": "secret",
+  "AdminBasePath": "/admin"
+}

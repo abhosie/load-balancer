@@ -1,0 +1,25 @@
+version: '3.8'
+services:
+  echo1:
+    image: alpine/socat
+    command: tcp-listen:9101,fork,reuseaddr exec:/bin/cat
+    ports:
+      - "9101:9101"
+  echo2:
+    image: alpine/socat
+    command: tcp-listen:9102,fork,reuseaddr exec:/bin/cat
+    ports:
+      - "9102:9102"
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      - echo1
+      - echo2
+    ports:
+      - "18080:8080"
+      - "18081:8081"
+    volumes:
+      - ./e2e.config.json:/app/config.json:ro
+  command: ["/app/config.json"]
